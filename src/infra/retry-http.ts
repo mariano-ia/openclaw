@@ -63,7 +63,7 @@ export function isHttpRetryable(err: unknown): boolean {
   return false;
 }
 
-export async function retryHttpAsync<R>(
+export async function retryHttpAsync(
   fn: () => Promise<Response>,
   options: RetryHttpOptions,
 ): Promise<Response> {
