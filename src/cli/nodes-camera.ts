@@ -79,17 +79,15 @@ export async function writeUrlToFile(filePath: string, url: string) {
     throw new Error(`writeUrlToFile: only https URLs are allowed, got ${parsed.protocol}`);
   }
 
-  const res = await retryHttpAsync(
-    () => fetch(url),
-    {
-      label: "camera-url-download",
-      onResponse: async (r) => {
-        if (!r.ok) {
-          throw new Error(`failed to download ${url}: ${r.status} ${r.statusText}`);
-        }
-        return r;
+  const res = await retryHttpAsync(() => fetch(url), {
+    label: "camera-url-download",
+    onResponse: async (r) => {
+      if (!r.ok) {
+        throw new Error(`failed to download ${url}: ${r.status} ${r.statusText}`);
       }
-    });
+      return r;
+    },
+  });
 
   const contentLengthRaw = res.headers.get("content-length");
   const contentLength = contentLengthRaw ? Number.parseInt(contentLengthRaw, 10) : undefined;

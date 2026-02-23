@@ -146,7 +146,7 @@ async function fetchHttpJson<T>(
           throw new Error(text || `HTTP ${r.status}`);
         }
         return r;
-      }
+      },
     });
     return (await res.json()) as T;
   } finally {

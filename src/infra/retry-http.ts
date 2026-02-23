@@ -67,11 +67,15 @@ export async function retryHttpAsync<R>(
   fn: () => Promise<Response>,
   options: RetryHttpOptions,
 ): Promise<Response> {
-  const { logger = console.warn, onResponse = defaultOnResponse(options), ...retryOptions } = options;
+  const {
+    logger = console.warn,
+    onResponse = defaultOnResponse(options),
+    ...retryOptions
+  } = options;
   const response = await retryAsync(fn, {
     ...retryOptions,
     shouldRetry: (err) => isHttpRetryable(err),
-    onRetry: (info) => defaultOnRetry(logger, info)
+    onRetry: (info) => defaultOnRetry(logger, info),
   });
   return onResponse(response);
 }
