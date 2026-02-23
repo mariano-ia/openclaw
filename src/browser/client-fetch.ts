@@ -140,7 +140,7 @@ async function fetchHttpJson<T>(
   try {
     const res = await retryHttpAsync(() => fetch(url, { ...init, signal: ctrl.signal }), {
       label: "browser-fetch-http-json",
-      validateResponse: async (r) => {
+      onResponse: async (r) => {
         if (!r.ok) {
           const text = await r.text().catch(() => "");
           throw new Error(text || `HTTP ${r.status}`);

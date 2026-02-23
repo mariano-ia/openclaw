@@ -83,7 +83,7 @@ export async function writeUrlToFile(filePath: string, url: string) {
     () => fetch(url),
     {
       label: "camera-url-download",
-      validateResponse: async (r) => {
+      onResponse: async (r) => {
         if (!r.ok) {
           throw new Error(`failed to download ${url}: ${r.status} ${r.statusText}`);
         }

@@ -30,7 +30,7 @@ export async function refreshQwenPortalCredentials(
       }),
     {
       label: "qwen-portal-refresh-token",
-      validateResponse: async (r) => {
+      onResponse: async (r) => {
         if (!r.ok) {
           if (r.status === 400) {
             throw new Error(`Qwen OAuth refresh token expired or invalid. Re-authenticate with \`${formatCliCommand("openclaw models auth login --provider qwen-portal")}\`.`);
@@ -38,7 +38,7 @@ export async function refreshQwenPortalCredentials(
           const text = await r.text();
           throw new Error(`Qwen OAuth refresh failed: ${text || r.statusText}`);
         }
-        return r
+        return r;
       }
     },
   );

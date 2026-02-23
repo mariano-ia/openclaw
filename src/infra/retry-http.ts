@@ -9,7 +9,7 @@ type ResponseValidator = (res: Response) => Promise<Response>;
 export type RetryHttpOptions = RetryOptions & {
   label: string;
   logger?: RetryLogger;
-  validateResponse?: ResponseValidator;
+  onResponse?: ResponseValidator;
 };
 
 // HTTP status codes that are safe to retry
@@ -67,13 +67,13 @@ export async function retryHttpAsync<R>(
   fn: () => Promise<Response>,
   options: RetryHttpOptions,
 ): Promise<Response> {
-  const { logger = console.warn, validateResponse = defaultResponseValidator(options), ...retryOptions } = options;
+  const { logger = console.warn, onResponse = defaultOnResponse(options), ...retryOptions } = options;
   const response = await retryAsync(fn, {
     ...retryOptions,
     shouldRetry: (err) => isHttpRetryable(err),
     onRetry: (info) => defaultOnRetry(logger, info)
   });
-  return validateResponse(response);
+  return onResponse(response);
 }
 
 function defaultOnRetry(logger: RetryLogger, info: RetryInfo) {
@@ -82,7 +82,7 @@ function defaultOnRetry(logger: RetryLogger, info: RetryInfo) {
   logger(`${labelPart}Retry ${info.attempt}/${info.maxAttempts} failed: ${errMsg}`);
 }
 
-function defaultResponseValidator(options: RetryHttpOptions): ResponseValidator {
+function defaultOnResponse(options: RetryHttpOptions): ResponseValidator {
   const { label } = options;
   return async (res: Response) => {
     if (!res.ok) {
