@@ -93,7 +93,10 @@ export async function fetchWithSlackAuth(url: string, token: string): Promise<Re
         headers: { Authorization: `Bearer ${token}` },
         redirect: "manual",
       }),
-    { label: "slack-auth-initial" },
+    {
+      label: "slack-auth-initial",
+      onResponse: (r) => Promise.resolve(r), // Don't throw on non-2xx
+    },
   );
 
   // If not a redirect, return the response directly
