@@ -240,13 +240,7 @@ export const ToolsWebSearchSchema = z
   .object({
     enabled: z.boolean().optional(),
     provider: z
-      .union([
-        z.literal("brave"),
-        z.literal("perplexity"),
-        z.literal("grok"),
-        z.literal("gemini"),
-        z.literal("kimi"),
-      ])
+      .union([z.literal("brave"), z.literal("perplexity"), z.literal("grok"), z.literal("gemini")])
       .optional(),
     apiKey: z.string().optional().register(sensitive),
     maxResults: z.number().int().positive().optional(),
@@ -271,14 +265,6 @@ export const ToolsWebSearchSchema = z
     gemini: z
       .object({
         apiKey: z.string().optional().register(sensitive),
-        model: z.string().optional(),
-      })
-      .strict()
-      .optional(),
-    kimi: z
-      .object({
-        apiKey: z.string().optional().register(sensitive),
-        baseUrl: z.string().optional(),
         model: z.string().optional(),
       })
       .strict()
@@ -519,6 +505,7 @@ export const MemorySearchSchema = z
         z.literal("local"),
         z.literal("gemini"),
         z.literal("voyage"),
+        z.literal("bedrock"),
         z.literal("mistral"),
       ])
       .optional(),
@@ -546,6 +533,7 @@ export const MemorySearchSchema = z
         z.literal("gemini"),
         z.literal("local"),
         z.literal("voyage"),
+        z.literal("bedrock"),
         z.literal("mistral"),
         z.literal("none"),
       ])
